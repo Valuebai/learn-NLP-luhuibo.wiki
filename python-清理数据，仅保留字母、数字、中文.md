@@ -10,6 +10,13 @@ def remove_punctuation(line):
 
 </pre>
 
+<pre>
+# 只留中文。
+# python3直接用下面的:
+    re.findall('[a-zA-Z0-9\u4e00-\u9fa5]', string)
+
+</pre>
+
 在前面加”ur“，u的意思是表明后面有Unicode字符，汉字的范围为”\u4e00-\u9fa5“，这个是用Unicode表示的，所以前面必须要加”u“；字符”r“的意思是表示忽略后面的转义字符，这样简化了后面正则表达式里每遇到一个转义字符还得挨个转义的麻烦
 
 
