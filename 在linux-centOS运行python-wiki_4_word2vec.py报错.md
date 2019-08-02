@@ -1,5 +1,6 @@
 1.报错信息
-`
+
+``` stata
 [root@vultr ~/learn-NLP-luhuibo/lesson-04]# python wiki_4_word2vec.py 
 Traceback (most recent call last):
   File "wiki_4_word2vec.py", line 19, in <module>
@@ -15,11 +16,11 @@ Traceback (most recent call last):
   File "/usr/local/lib/python3.7/site-packages/gensim/models/word2vec.py", line 1889, in reset_weights
     wv.vectors = empty((len(wv.vocab), wv.vector_size), dtype=REAL)
 numpy.core._exceptions.MemoryError: Unable to allocate array with shape (837709, 400) and data type float32
+```
 
-`
 
 2.wiki_4_word2vec.py代码：
-`
+```
 import multiprocessing
 from gensim.models import Word2Vec
 from gensim.models.word2vec import LineSentence
@@ -32,11 +33,11 @@ if __name__ == "__main__":
     model = Word2Vec(LineSentence(infile), size=400, window=5, min_count=5, workers=multiprocessing.cpu_count())
     model.save(outp1)
     model.save_word2vec_format(outp2, binary=False)
-`
+```
 
 3. 在linux-centOS上pip install multiprocessing报错
 在linux上安装了python3，原来的是python2
-`
+```
 [root@vultr ~/learn-NLP-luhuibo/lesson-04]# pip install multiprocessing
 Collecting multiprocessing
   Using cached https://files.pythonhosted.org/packages/b8/8a/38187040f36cec8f98968502992dca9b00cc5e88553e01884ba29cbe6aac/multiprocessing-2.6.2.1.tar.gz
@@ -53,4 +54,4 @@ Collecting multiprocessing
     ----------------------------------------
 ERROR: Command errored out with exit status 1: python setup.py egg_info Check the logs for full command output.
 
-`
+```
